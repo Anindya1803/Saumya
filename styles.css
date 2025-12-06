@@ -1,0 +1,481 @@
+/* 
+   Theme: Tope Pastel (Taupe & Pastel Sunset)
+   Inspiration: Uploaded Painting (Sunset/Silhouette), Creative, Glassmorphism, Animated
+*/
+
+:root {
+    --primary-color: #DDA15E;
+    /* Warm Pastel Bronze/Orange from sunset */
+    --accent-color: #BC6C25;
+    /* Darker Earthy Tone */
+    --accent-pink: #E5989B;
+    /* Pastel Pink from sky */
+    --accent-blue: #A9DEF9;
+    /* Pastel Blue */
+    --accent-mauve: #B5838D;
+    /* Deep Mauve */
+
+    --bg-color: #F3E9E2;
+    /* Light Taupe/Beige Background */
+    --card-bg: rgba(255, 255, 255, 0.6);
+    /* Glassy Card */
+
+    --text-primary: #4A403A;
+    /* Dark Brown/Taupe Text */
+    --text-secondary: #6D6875;
+    /* Muted Mauve/Gray Text */
+
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    --transition-speed: 0.4s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image: radial-gradient(circle at 10% 20%, rgba(229, 152, 155, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(169, 222, 249, 0.1) 0%, transparent 20%);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-speed);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    border-radius: 12px;
+    /* Soft corners everywhere */
+}
+
+/* Utilities */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 36px;
+    background: linear-gradient(135deg, var(--accent-pink), var(--accent-mauve));
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    box-shadow: 0 10px 20px rgba(229, 152, 155, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(229, 152, 155, 0.4);
+}
+
+.section-title {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 3rem;
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px;
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 6px;
+    background: linear-gradient(to right, var(--accent-pink), var(--primary-color));
+    border-radius: 10px;
+}
+
+/* Navigation - Glassmorphism */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+nav .logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: -webkit-linear-gradient(var(--accent-color), var(--accent-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--accent-pink);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: var(--accent-pink);
+}
+
+/* Hero Section */
+.hero {
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: linear-gradient(rgba(74, 64, 58, 0.3), rgba(74, 64, 58, 0.2)), url('sunset_painting.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Parallax effect */
+    text-align: center;
+    color: #fff;
+    /* Creative Wave at Bottom */
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+    margin-bottom: 50px;
+}
+
+.hero-content {
+    z-index: 2;
+    max-width: 900px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero h1 {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    color: #fff;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    letter-spacing: 5px;
+}
+
+.hero p {
+    font-size: 1.8rem;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Creative Cards (Book & Portfolio) */
+.book-highlight {
+    padding: 50px 0 100px;
+}
+
+.columns {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.col-image {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+    animation: float 6s ease-in-out infinite;
+}
+
+.col-text {
+    flex: 1;
+    min-width: 300px;
+    color: var(--text-secondary);
+}
+
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+}
+
+.stat-box {
+    background: #fff;
+    border: none;
+    padding: 30px;
+    margin-top: 25px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(221, 161, 94, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-family: var(--font-heading);
+    background: linear-gradient(45deg, var(--accent-pink), var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+}
+
+/* Portfolio Specifics */
+.profile-hero {
+    background: linear-gradient(rgba(181, 131, 141, 0.6), rgba(229, 152, 155, 0.6)), url('sunset_painting.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 120px 0 150px;
+    text-align: center;
+    color: #fff;
+    clip-path: ellipse(150% 100% at 50% 0%);
+    /* Curved bottom */
+    margin-bottom: 50px;
+}
+
+.profile-img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 8px solid rgba(255, 255, 255, 0.3);
+    margin: 0 auto 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: float 5s ease-in-out infinite;
+}
+
+/* Modern Timeline */
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--accent-pink), var(--accent-mauve));
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+    border-radius: 2px;
+}
+
+.timeline-item {
+    padding: 20px 50px;
+    position: relative;
+    width: 50%;
+    box-sizing: border-box;
+}
+
+.left {
+    left: 0;
+    text-align: right;
+}
+
+.right {
+    left: 50%;
+    text-align: left;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    right: -12px;
+    background-color: #fff;
+    border: 5px solid var(--accent-mauve);
+    top: 35px;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 0 0 4px rgba(229, 152, 155, 0.3);
+}
+
+.right::after {
+    left: -12px;
+}
+
+.content {
+    padding: 30px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    color: var(--text-secondary);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.content:hover {
+    transform: translateY(-5px);
+}
+
+.content h4 {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.left .content {
+    border-right: 5px solid var(--accent-pink);
+}
+
+.right .content {
+    border-left: 5px solid var(--accent-pink);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(to right, #4A403A, #6D6875);
+    color: #F3E9E2;
+    text-align: center;
+    padding: 50px 0;
+    margin-top: 80px;
+    clip-path: polygon(0 20%, 50% 0, 100% 20%, 100% 100%, 0 100%);
+    /* Creative top edge */
+}
+
+footer p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .hero {
+        height: auto;
+        padding: 100px 0;
+        clip-path: none;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .columns {
+        flex-direction: column;
+    }
+
+    .timeline::after {
+        left: 30px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 20px;
+    }
+
+    .timeline-item::after {
+        left: 18px;
+    }
+
+    .left {
+        text-align: left;
+    }
+
+    .left .content {
+        border-right: none;
+        border-left: 5px solid var(--accent-pink);
+    }
+
+    .profile-hero {
+        clip-path: none;
+    }
+
+    footer {
+        clip-path: none;
+    }
+}
